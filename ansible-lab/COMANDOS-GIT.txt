@@ -1,0 +1,31 @@
+# COMANDOS PARA CONFIGURAR EL REPOSITORIO DE ANSIBLE LAB
+# Copia y pega estos comandos uno por uno en PowerShell
+
+# 1. Navegar al directorio del proyecto
+cd "C:\Users\Aleks\OneDrive\Fotos\tareas 4semstre\iac y seguridad\actividad9\ansible-lab"
+
+# 2. Inicializar repositorio Git
+git init
+
+# 3. Configurar usuario Git (opcional, solo si no está configurado)
+# git config --global user.name "Tu Nombre"
+# git config --global user.email "tu@email.com"
+
+# 4. Agregar todos los archivos
+git add .
+
+# 5. Hacer commit inicial
+git commit -m "Initial commit: Ansible lab for Activity 9 - IaC and Security - Added webserver.yml and nginx-server.yml playbooks - Added Ansible configuration and inventory - Added documentation and examples"
+
+# 6. Configurar repositorio remoto (cambiar COOKSTOLO por tu usuario si es diferente)
+git remote add origin https://github.com/COOKSTOLO/ansible-lab.git
+
+# 7. Configurar branch principal como main
+git branch -M main
+
+# 8. Subir archivos a GitHub
+git push -u origin main
+
+# NOTA: Si te pide credenciales:
+# - Usuario: Tu nombre de usuario de GitHub
+# - Contraseña: Tu Personal Access Token (no tu contraseña normal)

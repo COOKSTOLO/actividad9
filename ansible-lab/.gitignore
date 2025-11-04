@@ -1,0 +1,28 @@
+# Ansible
+*.retry
+.ansible/
+ansible.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# SSH Keys (por seguridad)
+*.pem
+*.key
+id_rsa*
+
+# Variables sensibles
+vault_pass.txt
+secrets.yml
