@@ -1,0 +1,43 @@
+# Variables globales para los playbooks de webserver
+---
+# Configuración del servidor web
+web_server_port: 80
+web_document_root: /var/www/html
+
+# Configuración de Apache
+apache_packages:
+  - httpd
+  - httpd-tools
+
+apache_service_name: httpd
+
+# Configuración de Nginx  
+nginx_packages:
+  - nginx
+  
+nginx_service_name: nginx
+
+# Configuración de seguridad
+firewall_allowed_ports:
+  - 80/tcp
+  - 443/tcp
+
+# Configuración del sistema
+system_timezone: "America/Mexico_City"
+ntp_enabled: true
+
+# Configuración de logs
+log_rotation_enabled: true
+log_retention_days: 30
+
+# Variables de personalización de la página web
+website_title: "Servidor Web - IaC con Ansible"
+website_description: "Servidor configurado automáticamente usando Infrastructure as Code"
+admin_email: "admin@ejemplo.com"
+
+# Headers de seguridad HTTP
+security_headers:
+  - "X-Frame-Options: SAMEORIGIN"
+  - "X-XSS-Protection: 1; mode=block"
+  - "X-Content-Type-Options: nosniff"
+  - "Referrer-Policy: strict-origin-when-cross-origin"

@@ -1,0 +1,105 @@
+---
+- name: Instalar servidor web Apache en EC2
+  hosts: all
+  become: yes
+  gather_facts: yes
+  
+  tasks:
+    - name: Actualizar repositorios del sistema
+      yum:
+        name: "*"
+        state: latest
+        update_cache: yes
+      when: ansible_os_family == "RedHat"
+    
+    - name: Instalar Apache HTTP Server
+      yum:
+        name: httpd
+        state: present
+      when: ansible_os_family == "RedHat"
+    
+    - name: Instalar Apache en Ubuntu/Debian
+      apt:
+        name: apache2
+        state: present
+        update_cache: yes
+      when: ansible_os_family == "Debian"
+    
+    - name: Crear página HTML personalizada
+      copy:
+        content: |
+          <!DOCTYPE html>
+          <html>
+          <head>
+              <title>Servidor Web Configurado con Ansible</title>
+              <style>
+                  body { font-family: Arial, sans-serif; margin: 40px; background-color: #f0f0f0; }
+                  .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+                  h1 { color: #2c3e50; text-align: center; }
+                  .info { background: #ecf0f1; padding: 15px; border-radius: 5px; margin: 20px 0; }
+                  .success { color: #27ae60; font-weight: bold; }
+              </style>
+          </head>
+          <body>
+              <div class="container">
+                  <h1>🚀 Servidor Web Configurado Exitosamente</h1>
+                  <div class="info">
+                      <p><strong>Estado:</strong> <span class="success">✅ Activo y Funcionando</span></p>
+                      <p><strong>Servidor:</strong> Apache HTTP Server</p>
+                      <p><strong>Configurado por:</strong> Ansible Playbook</p>
+                      <p><strong>Fecha de despliegue:</strong> {{ ansible_date_time.iso8601 }}</p>
+                      <p><strong>Sistema operativo:</strong> {{ ansible_distribution }} {{ ansible_distribution_version }}</p>
+                      <p><strong>Hostname:</strong> {{ ansible_hostname }}</p>
+                  </div>
+                  <p>Este servidor web ha sido configurado automáticamente usando Infrastructure as Code (IaC) con Ansible.</p>
+              </div>
+          </body>
+          </html>
+        dest: /var/www/html/index.html
+        mode: '0644'
+    
+    - name: Iniciar servicio Apache (RedHat/CentOS/Amazon Linux)
+      service:
+        name: httpd
+        state: started
+        enabled: yes
+      when: ansible_os_family == "RedHat"
+    
+    - name: Iniciar servicio Apache (Ubuntu/Debian)
+      service:
+        name: apache2
+        state: started
+        enabled: yes
+      when: ansible_os_family == "Debian"
+    
+    - name: Abrir puerto 80 en el firewall (si está habilitado)
+      firewalld:
+        port: 80/tcp
+        permanent: yes
+        state: enabled
+        immediate: yes
+      ignore_errors: yes
+      when: ansible_os_family == "RedHat"
+    
+    - name: Verificar que Apache está funcionando
+      uri:
+        url: "http://localhost"
+        method: GET
+        status_code: 200
+      register: apache_status
+      ignore_errors: yes
+    
+    - name: Mostrar resultado de la instalación
+      debug:
+        msg: |
+          ========================================
+          🎉 INSTALACIÓN COMPLETADA EXITOSAMENTE
+          ========================================
+          ✅ Apache HTTP Server instalado y configurado
+          ✅ Servicio iniciado y habilitado para inicio automático
+          ✅ Página web personalizada creada
+          
+          📍 Accede a tu servidor web en:
+             http://{{ ansible_default_ipv4.address }}
+          
+          📊 Estado del servicio: {{ 'Activo' if apache_status.status == 200 else 'Verificar manualmente' }}
